@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="POIS1.MvcApplication" Language="C#" %>
