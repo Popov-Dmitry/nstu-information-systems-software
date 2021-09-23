@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.WebPages;
 
 namespace POIS1.Controllers
 {
@@ -12,16 +13,23 @@ namespace POIS1.Controllers
         {
             return View();
         }
-
-        public ActionResult About()
+        public ActionResult Result(string first, string second, string sign)
         {
-            ViewBag.Message = "Your application description page.";
-            return View();
-        }
-
-        public ActionResult Contact()
-        {
-            ViewBag.Message = "Your contact page.";
+            switch (sign)
+            {
+                case "+":
+                    ViewBag.Message = int.Parse(first) + int.Parse(second);
+                    break;
+                case "-":
+                    ViewBag.Message = int.Parse(first) - int.Parse(second);
+                    break;
+                case "*":
+                    ViewBag.Message = int.Parse(first) * int.Parse(second);
+                    break;
+                case "/":
+                    ViewBag.Message = float.Parse(first) / float.Parse(second);
+                    break;
+            }
             return View();
         }
     }
