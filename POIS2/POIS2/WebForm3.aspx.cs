@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 
 namespace POIS2
 {
-    public partial class About : Page
+    public partial class WebForm3 : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
