@@ -56,7 +56,7 @@
 
 </div>
 <footer class="footer navbar-fixed-bottom row-fluid text-center">
-  <p>&copy; <%: DateTime.Now.Year %></p>
+  <p>&copy; <%: DateTime.Now.Year %> - Попов Д.А., Хайрулина Е.Е. - АВТ-809</p>
 </footer>
 </body>
 </html>

@@ -24,28 +24,21 @@ namespace POIS3
             String emailAddress = email.Text;
             String adrs = address.Text;
 
-            try
-            {
-                String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
-                NpgsqlConnection connection;
-                String query = "INSERT INTO phonebook (first_name, middle_name, second_name, phone_number, email, address) VALUES ('" + firstName + "', '" + middleName + "', '" + secondName + "', '" + phoneNumber + "', '" + emailAddress + "', '" + adrs + "');";
+            String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
+            NpgsqlConnection connection;
+            String query = "INSERT INTO phonebook (first_name, middle_name, second_name, phone_number, email, address) VALUES ('" + firstName + "', '" + middleName + "', '" + secondName + "', '" + phoneNumber + "', '" + emailAddress + "', '" + adrs + "');";
 
-                connection = new NpgsqlConnection(connectionString);
-                connection.Open();
+            connection = new NpgsqlConnection(connectionString);
+            connection.Open();
 
-                NpgsqlCommand command = new NpgsqlCommand(query, connection);
+            NpgsqlCommand command = new NpgsqlCommand(query, connection);
 
-                NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter();
-                dataAdapter.InsertCommand = command;
-                dataAdapter.InsertCommand.ExecuteNonQuery();
+            NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter();
+            dataAdapter.InsertCommand = command;
+            dataAdapter.InsertCommand.ExecuteNonQuery();
 
-                connection.Close();
-                Response.Redirect("./WebForm1.aspx");
-            }
-            catch (PostgresException exception) //если возникло исключение при создании объекта класса NpgsqlConnection
-            {
-                Console.WriteLine(exception); //распечатывается информация об исключении в консоль
-            }
+            connection.Close();
+            Response.Redirect("./WebForm1.aspx");
         }
     }
 }

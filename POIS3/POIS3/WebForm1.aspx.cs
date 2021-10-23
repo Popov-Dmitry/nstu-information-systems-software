@@ -13,8 +13,6 @@ namespace POIS3
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            try
-            {
                 String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
                 NpgsqlConnection connection;
                 String query = "SELECT * FROM phonebook;";
@@ -38,7 +36,7 @@ namespace POIS3
                     "Номер телефона",
                     "Email",
                     "Адрес"
-            };
+                };
 
                 TableRow tableRow = new TableRow();
                 for (int i = 0; i < headerTable.Length; i++)
@@ -66,11 +64,6 @@ namespace POIS3
                 }
 
                 connection.Close();
-            }
-            catch (PostgresException exception) //если возникло исключение при создании объекта класса NpgsqlConnection
-            {
-                Console.WriteLine(exception); //распечатывается информация об исключении в консоль
-            }
         }
     }
 }
