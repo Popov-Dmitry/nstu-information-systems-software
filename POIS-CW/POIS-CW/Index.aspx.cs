@@ -27,10 +27,13 @@ namespace POIS_CW
 
             DataTable dataTable = new DataTable();
             dataAdapter.Fill(dataTable);
+            System.Diagnostics.Debug.WriteLine("___");
+            System.Diagnostics.Debug.WriteLine(dataTable.Rows.Count);
 
             items_list.DataSource = dataTable;
             items_list.DataBind();
 
+            connection.Close();
         }
     }
 }
