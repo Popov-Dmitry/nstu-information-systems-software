@@ -18,7 +18,7 @@ namespace POIS_CW
             {
                 id = int.Parse(Request.QueryString["p"]);
             }
-            catch(Exception)
+            catch (Exception)
             {
                 Response.Redirect("~/Index");
             }
@@ -109,6 +109,7 @@ namespace POIS_CW
                 if (p6_4.ID.Equals(placeId)) p6_4.Enabled = false;
                 if (p6_5.ID.Equals(placeId)) p6_5.Enabled = false;
                 if (p6_6.ID.Equals(placeId)) p6_6.Enabled = false;
+
             }
 
         }

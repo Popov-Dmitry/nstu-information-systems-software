@@ -1,0 +1,17 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Order.aspx.cs" Inherits="POIS_CW.Order" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <h3>Заполните информацию о себе:</h3>
+    <asp:TextBox ID="first_name" runat="server" placeholder="Имя" CssClass="inp" Width="100%" ></asp:TextBox>
+    <br />
+    <asp:TextBox ID="second_name" runat="server" placeholder="Фамилия" CssClass="inp" Width="100%" ></asp:TextBox>
+    <br />
+    <asp:TextBox ID="phone_number" runat="server" placeholder="Номер телефона" CssClass="inp" Width="100%" ></asp:TextBox>
+    <br />
+    <asp:Button ID="book" runat="server" Text="Подтвердить" CssClass="inp" />
+
+    <style>
+        .inp{
+            margin-top: 15px;
+        }
+    </style>
+</asp:Content>

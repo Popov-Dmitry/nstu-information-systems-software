@@ -90,9 +90,8 @@
         <span>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp</span>
     </p>
 
-    <div id="choice">
-
-    </div>
+    <div id="choice" style="font-size: 18px"></div>
+    <a id="order" href="#" class="btn btn-primary btn-lg active" role="button" aria-pressed="true" style="visibility: hidden">Выбрать</a>
 
     <script type="text/javascript">
         var choice = new Array();
@@ -101,6 +100,8 @@
             if (choice.includes(place)) {
                 choice = choice.filter(item => item !== place)
                 document.getElementById('choice').removeChild(document.getElementById('c' + place))
+                btnVisible();
+                changeHref();
                 return false;
             }
             choice.push(place);
@@ -108,7 +109,27 @@
             c.id = "c" + place;
             c.innerText = "Ряд: " + place.split("_")[0].replace("p", "") + ", место: " + place.split("_")[1];
             document.getElementById('choice').appendChild(c);
+            btnVisible();
+            changeHref();
             return false;
+        }
+
+        function btnVisible() {
+            if (choice.length === 0) {
+                document.getElementById('order').style.visibility = "hidden";
+            }
+            else {
+                document.getElementById('order').style.visibility = "visible";
+            }
+        }
+
+        function changeHref() {
+            var c = "/Order?p=";
+            for (var i = 0; i < choice.length; i++) {
+                c += choice[i] + "-";
+            }
+            console.log(c);
+            document.getElementById('order').setAttribute('href', c.slice(0, -1));
         }
     </script>
 
