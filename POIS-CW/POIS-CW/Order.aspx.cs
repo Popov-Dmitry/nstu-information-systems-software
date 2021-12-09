@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -36,28 +37,50 @@ namespace POIS_CW
             String phoneNumber = phone_number.Text;
 
             String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
-            NpgsqlConnection connection;
+            NpgsqlConnection connection1;
 
             String query = "INSERT INTO tickets (performance_id, row, place, first_name, second_name, phone_number) VALUES";
+            String checkingQuery = "SELECT * FROM tickets where performance_id= +" + id + "AND (";
 
             for (int i = 0; i < places.Length; i++)
             {
                 query += " ('" + id + "', '" + places[i].Split('_')[0].Replace("p", "") + "', '" + places[i].Split('_')[1] + "', '" + firstName + "', '" + secondName + "', '" + phoneNumber + "'),";
+                checkingQuery += "(row=" + places[i].Split('_')[0].Replace("p", "") + " AND place=" + places[i].Split('_')[1] + ") OR ";
             }
             query = query.Substring(0, query.Length - 1) + ";";
-           
+            checkingQuery = checkingQuery.Substring(0, checkingQuery.Length - 4) + ");";
 
-            connection = new NpgsqlConnection(connectionString);
-            connection.Open();
+            connection1 = new NpgsqlConnection(connectionString);
+            connection1.Open();
 
-            NpgsqlCommand command = new NpgsqlCommand(query, connection);
+            NpgsqlCommand checkingcommand = new NpgsqlCommand(checkingQuery, connection1);
 
-            NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter();
-            dataAdapter.InsertCommand = command;
-            dataAdapter.InsertCommand.ExecuteNonQuery();
+            NpgsqlDataAdapter checkingdataAdapter = new NpgsqlDataAdapter(checkingcommand);
 
-            connection.Close();
-            Response.Redirect("~/Index");
+            DataTable dataTable = new DataTable();
+            checkingdataAdapter.Fill(dataTable);
+            connection1.Close();
+
+            if (dataTable.Rows.Count != 0)
+            {
+                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", 
+                    "alert('Место уже недоступно'); window.location.href = '/Performance?p=" + id + "';", true);
+            }
+            else
+            {
+                NpgsqlConnection connection = new NpgsqlConnection(connectionString);
+                connection.Open();
+
+                NpgsqlCommand command = new NpgsqlCommand(query, connection);
+
+                NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter();
+                dataAdapter.InsertCommand = command;
+                dataAdapter.InsertCommand.ExecuteNonQuery();
+
+                connection.Close();
+
+                Response.Redirect("~/Index");
+            }
         }
     }
 }
