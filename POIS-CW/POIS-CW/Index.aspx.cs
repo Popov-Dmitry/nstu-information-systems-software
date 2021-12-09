@@ -15,8 +15,7 @@ namespace POIS_CW
         {
             String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
             NpgsqlConnection connection;
-            String query = "SELECT * FROM performances;";
-
+            String query = "SELECT * FROM performances where date > to_timestamp(" + DateTimeOffset.Now.ToUnixTimeSeconds() + ");";
 
             connection = new NpgsqlConnection(connectionString);
             connection.Open();
