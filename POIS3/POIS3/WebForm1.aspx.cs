@@ -79,15 +79,6 @@ namespace POIS3
             NpgsqlConnection npgSqlConnection = new NpgsqlConnection(connectionString);
             npgSqlConnection.Open();
 
-            string[] headerTable = new string[] {
-                    "id",
-                    "Имя",
-                    "Отчество",
-                    "Фамилия",
-                    "Номер телефона",
-                    "Email",
-                    "Адрес"
-                };
 
             TableRow tableRow = new TableRow();
             
@@ -99,8 +90,6 @@ namespace POIS3
                 {
                     tableRow = new TableRow();
                     
-                    //String insertQuery = "INSERT INTO phonebook (first_name, middle_name, second_name, phone_number, email, address) VALUES ('" 
-                        //+ firstName + "', '" + middleName + "', '" + secondName + "', '" + phoneNumber + "', '" + emailAddress + "', '" + adrs + "');";
                     String insertQuery = "INSERT INTO phonebook (id, first_name, middle_name, second_name, phone_number, email, address) VALUES (";
                     foreach (object cellValue in row.ItemArray)
                     {
