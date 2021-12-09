@@ -22,7 +22,6 @@ namespace POIS_CW
             {
                 Response.Redirect("~/Index");
             }
-            //ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", "alert('" + id + "')", true);
 
             String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
             NpgsqlConnection connection;

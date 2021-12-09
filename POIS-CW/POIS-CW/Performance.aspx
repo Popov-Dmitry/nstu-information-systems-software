@@ -124,7 +124,7 @@
         }
 
         function changeHref() {
-            var c = "/Order?p=";
+            var c = "/Order?" + window.location.href.split("?")[1] + "&c=";
             for (var i = 0; i < choice.length; i++) {
                 c += choice[i] + "-";
             }
