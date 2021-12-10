@@ -37,15 +37,12 @@ namespace POIS_CW
 
             DataTable dataTable = new DataTable();
             dataAdapter.Fill(dataTable);
-            System.Diagnostics.Debug.WriteLine("___");
-            System.Diagnostics.Debug.WriteLine(dataTable.Rows.Count);
 
             foreach (DataRow dataRow in dataTable.Rows)
             {
                 int row = (int)dataRow["row"];
                 int place = (int)dataRow["place"];
                 string placeId = "p" + row + "_" + place;
-                System.Diagnostics.Debug.WriteLine(placeId);
 
                 if (p1_1.ID.Equals(placeId)) { p1_1.Enabled = false; p1_1.BackColor = System.Drawing.Color.LightYellow; }
                 if (p1_2.ID.Equals(placeId)) { p1_2.Enabled = false; p1_2.BackColor = System.Drawing.Color.LightYellow; }
@@ -108,7 +105,6 @@ namespace POIS_CW
                 if (p6_4.ID.Equals(placeId)) { p6_4.Enabled = false; p6_4.BackColor = System.Drawing.Color.LightYellow; }
                 if (p6_5.ID.Equals(placeId)) { p6_5.Enabled = false; p6_5.BackColor = System.Drawing.Color.LightYellow; }
                 if (p6_6.ID.Equals(placeId)) { p6_6.Enabled = false; p6_6.BackColor = System.Drawing.Color.LightYellow; }
-
             }
         }
     }

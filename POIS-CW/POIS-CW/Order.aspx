@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Order.aspx.cs" Inherits="POIS_CW.Order" %>
+﻿<%@ Page Title="Бронирование билетов" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Order.aspx.cs" Inherits="POIS_CW.Order" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h3>Заполните информацию о себе:</h3>
     <p>При выкупе билетов вам необходимо будет назвать эти данные</p>

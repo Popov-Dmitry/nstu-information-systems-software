@@ -15,7 +15,7 @@ namespace POIS_CW
         {
             String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
             NpgsqlConnection connection;
-            String query = "SELECT * FROM performances where date > to_timestamp(" + DateTimeOffset.Now.ToUnixTimeSeconds() + ");";
+            String query = "SELECT * FROM performances where date > to_timestamp(" + DateTimeOffset.Now.ToUnixTimeSeconds() + ") order by date;";
 
             connection = new NpgsqlConnection(connectionString);
             connection.Open();
@@ -26,8 +26,6 @@ namespace POIS_CW
 
             DataTable dataTable = new DataTable();
             dataAdapter.Fill(dataTable);
-            System.Diagnostics.Debug.WriteLine("___");
-            System.Diagnostics.Debug.WriteLine(dataTable.Rows.Count);
 
             items_list.DataSource = dataTable;
             items_list.DataBind();
