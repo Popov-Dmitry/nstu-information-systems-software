@@ -67,5 +67,22 @@ namespace POIS3
 
             Response.Redirect("./WebForm1.aspx");
         }
+        protected void delete_all_Click(object sender, EventArgs e)
+        {
+            NpgsqlConnection npgSqlConnection = null;
+            NpgsqlCommand command;
+            NpgsqlDataAdapter ad;
+            DataSet dataSet;
+            String connectionString = "Server=localhost;Port=5432;User ID=postgres;Password=admin;Database=postgres;";
+            npgSqlConnection = new NpgsqlConnection(connectionString);
+
+            command = new NpgsqlCommand("truncate table phonebook;", npgSqlConnection);
+            ad = new NpgsqlDataAdapter(command);
+            dataSet = new DataSet();
+            ad.Fill(dataSet);
+            npgSqlConnection.Close();
+
+            Response.Redirect("./WebForm1.aspx");
+        }
     }
 }

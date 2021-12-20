@@ -9,6 +9,7 @@
             <asp:ListItem Selected="True" Value="0">Выберите контакт</asp:ListItem>
         </asp:DropDownList><br />
         <asp:Button ID="submit" OnClick="submit_Click" CssClass="btn btn-primary" text="Удалить из справочника" runat="server" />
+        <asp:Button ID="delete_all" OnClick="delete_all_Click" CssClass="btn btn-primary" text="Удалить все из справочника" runat="server" />
     </form>
 
 </asp:Content>
